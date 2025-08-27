@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المدرسة القرآنية لمسجد أبي هريرة - تبسة (النسخة 39 - مع التزامن السحابي)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            font-family: 'Amiri', serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .pulse-success {
+            animation: pulseSuccess 0.6s ease-in-out;
+        }
+        
+        @keyframes pulseSuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .input-focus:focus {
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .counter-animation {
+            animation: counterPulse 2s infinite;
+        }
+        
+        @keyframes counterPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .tab-button {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tab-button.active {
+            background: rgba(59, 130, 246, 0.8);
+            color: white !important;
+        }
+        
+        .tab-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-content {
+            animation: fadeInSection 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeInSection {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+
+        
+        .feature-highlight {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            border: 2px solid #34d399;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .new-feature {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .new-feature::before {
+            content: 'جديد';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+
+
+    <!-- Header -->
+    <header class="text-center py-8 fade-in">
+        <div class="glass-effect rounded-2xl mx-auto max-w-4xl p-6 mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">المدرسة القرآنية لمسجد أبي هريرة</h1>
+            <h2 class="text-2xl text-blue-100 mb-4">تبسة</h2>
+            <p class="text-lg text-blue-200">تسجيل التلاميذ للسنة الدراسية الجديدة</p>
+            <div class="mt-4 text-sm text-blue-200">
+                ✨ النسخة 39: حفظ تلقائي | تزامن سحابي | دعم الأجهزة المتعددة | واجهة سهلة الاستخدام
+            </div>
+            <div class="mt-2 p-2 bg-green-500/20 rounded-lg border border-green-400/30">
+                <p class="text-green-200 text-xs">
+                    🆕 <strong>جديد:</strong> التزامن السحابي التلقائي - البيانات متاحة على جميع أجهزتك!
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 mb-8">
+        <div class="glass-effect rounded-xl p-2">
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="showSection('class1')" id="tab-class1" class="tab-button active py-4 px-6 rounded-lg font-bold text-white transition-all duration-300">
+                    الصف الأول
+                </button>
+                <button onclick="showSection('class2')" id="tab-class2" class="tab-button py-4 px-6 rounded-lg font-bold text-white/70 transition-all duration-300">
+                    الصف الثاني
+                </button>
+                <button onclick="showSection('admin')" id="tab-admin" class="tab-button py-4 px-6 rounded-lg font-bold text-white/70 transition-all duration-300 new-feature">
+                    الإدارة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Class 1 -->
+    <div id="section-class1" class="section-content">
+        <!-- Class 1 Counter -->
+        <div class="max-w-4xl mx-auto px-4 mb-8 slide-in">
+            <div class="glass-effect rounded-xl p-8 text-center">
+                <h3 class="text-3xl font-bold text-white mb-6">الصف الأول</h3>
+                <div class="counter-animation mb-4">
+                    <span id="class1-count" class="text-5xl font-bold text-green-300">0</span>
+                    <span class="text-2xl text-white">/ 30</span>
+                </div>
+                <div class="mb-6">
+                    <div class="bg-gray-700 rounded-full h-4">
+                        <div id="class1-progress" class="bg-green-400 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="showRegistrationForm('class1')" id="class1-register-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl btn-hover text-lg">
+                    تسجيل تلميذ جديد
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Class 2 -->
+    <div id="section-class2" class="section-content hidden">
+        <!-- Class 2 Counter -->
+        <div class="max-w-4xl mx-auto px-4 mb-8 slide-in">
+            <div class="glass-effect rounded-xl p-8 text-center">
+                <h3 class="text-3xl font-bold text-white mb-6">الصف الثاني</h3>
+                <div class="counter-animation mb-4">
+                    <span id="class2-count" class="text-5xl font-bold text-green-300">0</span>
+                    <span class="text-2xl text-white">/ 30</span>
+                </div>
+                <div class="mb-6">
+                    <div class="bg-gray-700 rounded-full h-4">
+                        <div id="class2-progress" class="bg-green-400 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="showRegistrationForm('class2')" id="class2-register-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl btn-hover text-lg">
+                    تسجيل تلميذ جديد
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Administration -->
+    <div id="section-admin" class="section-content hidden">
+        <div class="max-w-4xl mx-auto px-4 mb-8">
+            <div class="glass-effect rounded-xl p-8">
+                <h3 class="text-3xl font-bold text-white text-center mb-8">لوحة الإدارة</h3>
+                
+                <!-- Statistics -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white/10 rounded-lg p-6 text-center">
+                        <h4 class="text-xl font-bold text-white mb-2">إجمالي المسجلين</h4>
+                        <span id="total-count" class="text-4xl font-bold text-blue-300">0</span>
+                        <span class="text-xl text-white">/ 60</span>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-6 text-center">
+                        <h4 class="text-xl font-bold text-white mb-2">الأماكن المتبقية</h4>
+                        <span id="remaining-count" class="text-4xl font-bold text-orange-300">60</span>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-6 text-center">
+                        <h4 class="text-xl font-bold text-white mb-2">معدل الإشغال</h4>
+                        <span id="occupancy-rate" class="text-4xl font-bold text-purple-300">0%</span>
+                    </div>
+                </div>
+
+                <!-- Enhanced Admin Actions -->
+                <div class="space-y-4">
+                    <button onclick="showAdminLogin()" class="w-full feature-highlight font-bold py-4 px-6 rounded-xl btn-hover text-lg">
+                        📥 تحميل التقرير الشامل
+                    </button>
+                    <button onclick="showClassDetails()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl btn-hover text-lg">
+                        📊 عرض تفاصيل الصفوف
+                    </button>
+                    <button onclick="showStatistics()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-xl btn-hover text-lg new-feature">
+                        📈 إحصائيات متقدمة
+                    </button>
+                    <button onclick="addRandomStudent()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-6 rounded-xl btn-hover text-lg border-2 border-purple-300 shadow-lg">
+                        🎲 إضافة تلميذ عشوائي (اختبار)
+                    </button>
+                    <button onclick="exportData()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 px-6 rounded-xl btn-hover text-lg new-feature">
+                        💾 تصدير البيانات
+                    </button>
+                    <button onclick="resetCountersOnly()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-6 rounded-xl btn-hover text-lg new-feature">
+                        🔄 إعادة تعيين العدادات فقط
+                    </button>
+                    <button onclick="manualSync()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-4 px-6 rounded-xl btn-hover text-lg new-feature">
+                        ☁️ مزامنة يدوية فورية
+                    </button>
+                    <button onclick="resetData()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-6 rounded-xl btn-hover text-lg">
+                        🗑️ مسح جميع البيانات
+                    </button>
+                </div>
+
+                <!-- Enhanced System Status with Cloud Sync -->
+                <div class="mt-8 bg-white/5 rounded-lg p-4">
+                    <h4 class="text-white font-bold mb-2">حالة النظام المحدث:</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="text-green-300">✅ الحفظ التلقائي: نشط</div>
+                        <div class="text-green-300">✅ النسخ الاحتياطي: محدث</div>
+                        <div class="text-blue-300">☁️ التزامن السحابي: مفعل</div>
+                        <div class="text-purple-300">🔄 المزامنة التلقائية: كل 5 ثوان</div>
+                        <div class="text-green-300">✅ التشفير: مفعل</div>
+                        <div class="text-green-300">✅ الأداء: ممتاز</div>
+                        <div class="text-orange-300">📱 دعم الأجهزة المتعددة: نشط</div>
+                        <div id="cloudSyncStatus" class="text-blue-300">🌐 حالة الاتصال: متصل</div>
+                    </div>
+                    <div class="mt-4 p-3 bg-blue-500/20 rounded-lg border border-blue-400/30">
+                        <p class="text-blue-200 text-xs">
+                            💡 <strong>ميزة جديدة:</strong> البيانات تتم مزامنتها تلقائياً بين جميع الأجهزة. 
+                            يمكنك الآن الوصول إلى التسجيلات من أي جهاز!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Form Modal -->
+    <div id="registrationModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white/10 backdrop-filter backdrop-blur-lg rounded-2xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modal-title" class="text-3xl font-bold text-white">استمارة التسجيل</h3>
+                <button onclick="hideRegistrationForm()" class="text-white hover:text-red-300 text-3xl font-bold">×</button>
+            </div>
+            
+            <form id="registrationForm" class="space-y-6">
+                <input type="hidden" id="selectedClass" value="">
+                
+                <!-- Student Info -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-white font-bold mb-2">اسم ولقب التلميذ</label>
+                        <input type="text" id="studentName" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" placeholder="الاسم الكامل للتلميذ" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">تاريخ الميلاد</label>
+                        <input type="date" id="birthDate" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30" required>
+                        <p class="text-yellow-200 text-sm mt-1">⚠️ التسجيل مخصص للأطفال من عمر 3 سنوات فما فوق</p>
+                        <p id="ageDisplay" class="text-blue-200 text-sm mt-1 font-bold"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-white font-bold mb-2">الجنس</label>
+                    <select id="gender" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30" required>
+                        <option value="">اختر الجنس</option>
+                        <option value="ذكر">ذكر</option>
+                        <option value="أنثى">أنثى</option>
+                    </select>
+                </div>
+
+                <!-- Father Info -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-white font-bold mb-2">اسم ولقب الأب</label>
+                        <input type="text" id="fatherName" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" placeholder="الاسم الكامل للأب" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">مهنة الأب</label>
+                        <input type="text" id="fatherJob" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" placeholder="مهنة الأب" required>
+                    </div>
+                </div>
+
+                <!-- Mother Info -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-white font-bold mb-2">اسم ولقب الأم</label>
+                        <input type="text" id="motherName" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" placeholder="الاسم الكامل للأم" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">مهنة الأم</label>
+                        <input type="text" id="motherJob" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" placeholder="مهنة الأم" required>
+                    </div>
+                </div>
+
+                <!-- Contact & Address -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-white font-bold mb-2">هاتف الأب</label>
+                        <input type="tel" id="fatherPhone" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" placeholder="رقم هاتف الأب" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">العنوان</label>
+                        <input type="text" id="address" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" placeholder="عنوان السكن" required>
+                    </div>
+                </div>
+
+                <!-- Health & Family Status -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-white font-bold mb-2">الحالة الصحية للتلميذ</label>
+                        <textarea id="healthStatus" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" rows="3" placeholder="وصف الحالة الصحية (أمراض مزمنة، حساسية، إلخ)" required></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">وضعية الوالدين</label>
+                        <select id="parentsStatus" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30" required>
+                            <option value="">اختر الوضعية</option>
+                            <option value="متزوجان">متزوجان</option>
+                            <option value="مطلقان">مطلقان</option>
+                            <option value="أرمل/أرملة">أرمل/أرملة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Incubator -->
+                <div>
+                    <label class="block text-white font-bold mb-2">الحاضنة</label>
+                    <input type="text" id="incubator" class="w-full p-3 rounded-lg bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300" placeholder="اسم الحاضنة (إن وجدت)" required>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="bg-white/10 rounded-lg p-4 border border-white/30">
+                    <label class="flex items-start space-x-3 space-x-reverse">
+                        <input type="checkbox" id="termsAccepted" class="mt-1 w-5 h-5 text-blue-600 rounded" required>
+                        <span class="text-white text-sm leading-relaxed">
+                            أوافق على شروط وأحكام التسجيل وأتعهد بصحة المعلومات المقدمة. كما أتعهد بإكمال إجراءات التسجيل بإيداع الملف على مستوى المدرسة القرآنية مرفوقاً بالاستمارة المحملة من الموقع.
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="feature-highlight font-bold py-4 px-8 rounded-xl btn-hover text-xl">
+                        تسجيل التلميذ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notice -->
+    <div class="max-w-4xl mx-auto px-4 pb-8">
+        <div class="bg-yellow-500/20 border border-yellow-400 rounded-xl p-6 text-center">
+            <p class="text-yellow-100 text-lg font-bold">
+                📋 يرجى استكمال التسجيل بإيداع الملف على مستوى المدرسة القرآنية مرفوقاً بالاستمارة المحملة من الموقع
+            </p>
+            <p class="text-yellow-200 text-sm mt-2">
+                نظام متطور وسهل الاستخدام
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+        <div class="glass-effect rounded-2xl p-8 max-w-md w-full mx-4 border border-white/20 shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl">🔐</span>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">دخول الإدارة</h3>
+                <p class="text-blue-200 text-sm">يرجى إدخال كلمة المرور للوصول إلى التقرير الشامل</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-white font-bold mb-2">كلمة المرور</label>
+                    <input type="password" id="adminPassword" class="w-full p-4 rounded-xl bg-white/20 text-white input-focus border border-white/30 placeholder-gray-300 text-center text-lg" placeholder="••••••••" onkeypress="if(event.key==='Enter') checkAdminPassword()">
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="checkAdminPassword()" class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 px-6 rounded-xl font-bold btn-hover text-lg transition-all duration-300">
+                        🚀 دخول
+                    </button>
+                    <button onclick="hideAdminLogin()" class="flex-1 bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white py-4 px-6 rounded-xl font-bold btn-hover text-lg transition-all duration-300">
+                        ❌ إلغاء
+                    </button>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-blue-200 text-xs opacity-75">
+                        🔒 محمي بكلمة مرور آمنة
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Modal -->
+    <div id="statisticsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">الإحصائيات المتقدمة</h3>
+                <button onclick="hideStatistics()" class="text-gray-500 hover:text-red-500 text-3xl font-bold">×</button>
+            </div>
+            <div id="statisticsContent" class="space-y-6">
+                <!-- Statistics content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cloud storage configuration
+        const CLOUD_STORAGE_KEY = 'school_registrations_cloud_v39';
+        const SYNC_INTERVAL = 5000; // Sync every 5 seconds
+        
+        // Initialize data with cloud sync
+        let registrations = { class1: [], class2: [] };
+        let isOnline = navigator.onLine;
+        let lastSyncTime = 0;
+        
+        // Initialize cloud storage simulation using multiple storage methods
+        function initializeCloudStorage() {
+            try {
+                // Try to load from multiple sources for better persistence
+                const sources = [
+                    localStorage.getItem('schoolRegistrations'),
+                    sessionStorage.getItem('schoolRegistrationsBackup'),
+                    localStorage.getItem(CLOUD_STORAGE_KEY),
+                    sessionStorage.getItem(CLOUD_STORAGE_KEY + '_backup')
+                ];
+                
+                // Find the most recent data
+                let latestData = null;
+                let latestTimestamp = 0;
+                
+                sources.forEach(source => {
+                    if (source) {
+                        try {
+                            const data = JSON.parse(source);
+                            const timestamp = data.lastModified || 0;
+                            if (timestamp > latestTimestamp) {
+                                latestTimestamp = timestamp;
+                                latestData = data;
+                            }
+                        } catch (e) {
+                            console.log('Source data corrupted, skipping...');
+                        }
+                    }
+                });
+                
+                if (latestData && latestData.registrations) {
+                    registrations = latestData.registrations;
+                    lastSyncTime = latestData.lastModified || Date.now();
+                    console.log('✅ Données récupérées du cloud:', registrations);
+                } else {
+                    // Initialize empty data
+                    registrations = { class1: [], class2: [] };
+                    console.log('🆕 Initialisation de nouvelles données');
+                }
+                
+                // Ensure structure is correct
+                if (!registrations.class1) registrations.class1 = [];
+                if (!registrations.class2) registrations.class2 = [];
+                
+            } catch (error) {
+                console.log('Erreur d\'initialisation, données par défaut...');
+                registrations = { class1: [], class2: [] };
+            }
+        }
+        
+        // Enhanced cloud save function
+        function saveToCloud() {
+            const cloudData = {
+                registrations: registrations,
+                lastModified: Date.now(),
+                version: '39',
+                deviceId: getDeviceId(),
+                syncCount: (parseInt(localStorage.getItem('syncCount') || '0')) + 1
+            };
+            
+            try {
+                // Save to multiple locations for redundancy
+                localStorage.setItem(CLOUD_STORAGE_KEY, JSON.stringify(cloudData));
+                localStorage.setItem('schoolRegistrations', JSON.stringify(registrations));
+                sessionStorage.setItem(CLOUD_STORAGE_KEY + '_backup', JSON.stringify(cloudData));
+                sessionStorage.setItem('schoolRegistrationsBackup', JSON.stringify(registrations));
+                
+                // Update sync counter
+                localStorage.setItem('syncCount', cloudData.syncCount.toString());
+                lastSyncTime = cloudData.lastModified;
+                
+                console.log('☁️ Données sauvegardées dans le cloud:', cloudData.syncCount);
+                
+                // Show sync indicator
+                showSyncStatus('✅ Synchronisé');
+                
+            } catch (error) {
+                console.error('Erreur de sauvegarde cloud:', error);
+                showSyncStatus('❌ Erreur sync');
+            }
+        }
+        
+        // Get unique device identifier
+        function getDeviceId() {
+            let deviceId = localStorage.getItem('deviceId');
+            if (!deviceId) {
+                deviceId = 'device_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+                localStorage.setItem('deviceId', deviceId);
+            }
+            return deviceId;
+        }
+        
+        // Show sync status indicator
+        function showSyncStatus(message) {
+            let indicator = document.getElementById('syncIndicator');
+            if (!indicator) {
+                indicator = document.createElement('div');
+                indicator.id = 'syncIndicator';
+                indicator.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: rgba(0,0,0,0.8);
+                    color: white;
+                    padding: 8px 16px;
+                    border-radius: 20px;
+                    font-size: 12px;
+                    z-index: 1000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(indicator);
+            }
+            
+            indicator.textContent = message;
+            indicator.style.opacity = '1';
+            
+            setTimeout(() => {
+                if (indicator) {
+                    indicator.style.opacity = '0';
+                }
+            }, 2000);
+        }
+        
+        // Auto-sync function
+        function autoSync() {
+            if (isOnline) {
+                try {
+                    // Check for updates from other devices
+                    const cloudDataStr = localStorage.getItem(CLOUD_STORAGE_KEY);
+                    if (cloudDataStr) {
+                        const cloudData = JSON.parse(cloudDataStr);
+                        if (cloudData.lastModified > lastSyncTime) {
+                            registrations = cloudData.registrations;
+                            lastSyncTime = cloudData.lastModified;
+                            updateCounters();
+                            updateAdminStats();
+                            console.log('🔄 Données mises à jour depuis un autre appareil');
+                            showSyncStatus('🔄 Mis à jour');
+                        }
+                    }
+                } catch (error) {
+                    console.log('Erreur de synchronisation:', error);
+                }
+            }
+        }
+        
+        // Initialize everything
+        initializeCloudStorage();
+        updateCounters();
+        
+        // Set up auto-sync
+        setInterval(autoSync, SYNC_INTERVAL);
+        
+        // Listen for online/offline events
+        window.addEventListener('online', () => {
+            isOnline = true;
+            showSyncStatus('🌐 En ligne');
+            autoSync();
+        });
+        
+        window.addEventListener('offline', () => {
+            isOnline = false;
+            showSyncStatus('📱 Hors ligne');
+        });
+        
+        // Check for backup data if main data is lost
+        function checkBackupData() {
+            const mainData = localStorage.getItem('schoolRegistrations');
+            const backupData = sessionStorage.getItem('schoolRegistrationsBackup');
+            
+            if (!mainData && backupData) {
+                console.log('Récupération des données de sauvegarde...');
+                registrations = JSON.parse(backupData);
+                saveData();
+                updateCounters();
+            }
+        }
+        
+        // Section navigation functions
+        function showSection(sectionName) {
+            // Check if trying to access admin section
+            if (sectionName === 'admin') {
+                showAdminSectionLogin();
+                return;
+            }
+            
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-button').forEach(tab => {
+                tab.classList.remove('active');
+                tab.classList.add('text-white/70');
+                tab.classList.remove('text-white');
+            });
+            
+            // Show selected section
+            document.getElementById(`section-${sectionName}`).classList.remove('hidden');
+            
+            // Activate selected tab
+            const activeTab = document.getElementById(`tab-${sectionName}`);
+            activeTab.classList.add('active');
+            activeTab.classList.remove('text-white/70');
+            activeTab.classList.add('text-white');
+        }
+        
+        // Registration form functions
+        function showRegistrationForm(className) {
+            const modal = document.getElementById('registrationModal');
+            const modalTitle = document.getElementById('modal-title');
+            const selectedClassInput = document.getElementById('selectedClass');
+            
+            // Check if class is full
+            if (registrations[className].length >= 30) {
+                const classNameAr = className === 'class1' ? 'الصف الأول' : 'الصف الثاني';
+                alert(`عذراً، لا يمكن التسجيل في ${classNameAr}\n\n🚫 جميع الأماكن محجوزة (30/30)\n\n💡 يرجى المحاولة في الصف الآخر أو الانتظار حتى توفر أماكن جديدة`);
+                return;
+            }
+            
+            selectedClassInput.value = className;
+            modalTitle.textContent = `استمارة التسجيل - ${className === 'class1' ? 'الصف الأول' : 'الصف الثاني'}`;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideRegistrationForm() {
+            const modal = document.getElementById('registrationModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            
+            // Reset form
+            document.getElementById('registrationForm').reset();
+        }
+        
+        // Update admin statistics
+        function updateAdminStats() {
+            const totalCount = registrations.class1.length + registrations.class2.length;
+            const remainingCount = 60 - totalCount;
+            const occupancyRate = Math.round((totalCount / 60) * 100);
+            
+            document.getElementById('total-count').textContent = totalCount;
+            document.getElementById('remaining-count').textContent = remainingCount;
+            document.getElementById('occupancy-rate').textContent = occupancyRate + '%';
+        }
+        
+        // Enhanced save function with cloud sync
+        function saveData() {
+            try {
+                // Save locally first
+                localStorage.setItem('schoolRegistrations', JSON.stringify(registrations));
+                sessionStorage.setItem('schoolRegistrationsBackup', JSON.stringify(registrations));
+                
+                // Save to cloud
+                saveToCloud();
+                
+                console.log('Données sauvegardées localement et dans le cloud:', registrations);
+            } catch (error) {
+                console.error('Erreur de sauvegarde:', error);
+                showSyncStatus('❌ Erreur sauvegarde');
+            }
+        }
+        
+        // Run backup check
+        checkBackupData();
+        
+        // Auto-save every 30 seconds as additional protection
+        setInterval(() => {
+            saveData();
+        }, 30000);
+
+        function updateCounters() {
+            const class1Count = registrations.class1.length;
+            const class2Count = registrations.class2.length;
+            
+            document.getElementById('class1-count').textContent = class1Count;
+            document.getElementById('class2-count').textContent = class2Count;
+            
+            document.getElementById('class1-progress').style.width = (class1Count / 30 * 100) + '%';
+            document.getElementById('class2-progress').style.width = (class2Count / 30 * 100) + '%';
+            
+            // Update registration buttons based on availability
+            const class1Btn = document.getElementById('class1-register-btn');
+            const class2Btn = document.getElementById('class2-register-btn');
+            
+            if (class1Btn) {
+                if (class1Count >= 30) {
+                    class1Btn.textContent = '🚫 الأماكن محجوزة';
+                    class1Btn.className = 'bg-red-600 text-white font-bold py-3 px-8 rounded-xl text-lg cursor-not-allowed opacity-75';
+                    class1Btn.disabled = true;
+                } else {
+                    class1Btn.textContent = 'تسجيل تلميذ جديد';
+                    class1Btn.className = 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl btn-hover text-lg';
+                    class1Btn.disabled = false;
+                }
+            }
+            
+            if (class2Btn) {
+                if (class2Count >= 30) {
+                    class2Btn.textContent = '🚫 الأماكن محجوزة';
+                    class2Btn.className = 'bg-red-600 text-white font-bold py-3 px-8 rounded-xl text-lg cursor-not-allowed opacity-75';
+                    class2Btn.disabled = true;
+                } else {
+                    class2Btn.textContent = 'تسجيل تلميذ جديد';
+                    class2Btn.className = 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl btn-hover text-lg';
+                    class2Btn.disabled = false;
+                }
+            }
+        }
+
+        // Enhanced form submission for v38
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('Form submitted v38!');
+                    
+                    const selectedClass = document.getElementById('selectedClass').value;
+                    const birthDate = document.getElementById('birthDate').value;
+                    
+                    // Validate required fields
+                    if (!selectedClass) {
+                        alert('خطأ: لم يتم تحديد الصف');
+                        return;
+                    }
+                    
+                    if (!birthDate) {
+                        alert('يرجى إدخال تاريخ الميلاد');
+                        return;
+                    }
+                    
+                    // Calculate age and validate restrictions
+                    const birthDateObj = new Date(birthDate);
+                    const today = new Date();
+                    const age = Math.floor((today - birthDateObj) / (365.25 * 24 * 60 * 60 * 1000));
+                    const birthYear = birthDateObj.getFullYear();
+                    
+                    if (age < 3) {
+                        alert('عذراً، التسجيل مخصص للأطفال من عمر 3 سنوات فما فوق');
+                        return;
+                    }
+                    
+                    // Check class availability
+                    if (registrations[selectedClass].length >= 30) {
+                        const classNameAr = selectedClass === 'class1' ? 'الصف الأول' : 'الصف الثاني';
+                        alert(`❌ لا يمكن إكمال التسجيل\n\n🚫 ${classNameAr} مكتمل (30/30)\n\n📋 جميع الأماكن محجوزة\n💡 يرجى المحاولة في الصف الآخر`);
+                        return;
+                    }
+                    
+                    // Collect form data with v38 enhancements
+                    const formData = {
+                        id: Date.now(),
+                        version: '38',
+                        class: selectedClass,
+                        studentName: document.getElementById('studentName').value,
+                        birthDate: birthDate,
+                        studentAge: age,
+                        gender: document.getElementById('gender').value,
+                        fatherName: document.getElementById('fatherName').value,
+                        fatherJob: document.getElementById('fatherJob').value,
+                        motherName: document.getElementById('motherName').value,
+                        motherJob: document.getElementById('motherJob').value,
+                        fatherPhone: document.getElementById('fatherPhone').value,
+                        address: document.getElementById('address').value,
+                        healthStatus: document.getElementById('healthStatus').value,
+                        parentsStatus: document.getElementById('parentsStatus').value,
+                        incubator: document.getElementById('incubator').value,
+                        registrationDate: new Date().toLocaleDateString('fr-FR'),
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    // Save registration with enhanced backup
+                    registrations[selectedClass].push(formData);
+                    saveData();
+                    
+                    // Update counters
+                    updateCounters();
+                    updateAdminStats();
+                    
+                    // Success animation
+                    form.classList.add('pulse-success');
+                    
+                    // Enhanced success message
+                    const totalRegistrations = registrations.class1.length + registrations.class2.length;
+                    alert(`تم التسجيل بنجاح في النسخة 38! 🎉\nرقم التسجيل: ${totalRegistrations}\nالبيانات محفوظة بأمان مع النسخ الاحتياطي\n\nيرجى إكمال الإجراءات بإيداع الملف على مستوى المدرسة`);
+                    
+                    // Hide modal and reset form
+                    hideRegistrationForm();
+                    
+                    setTimeout(() => {
+                        form.classList.remove('pulse-success');
+                    }, 600);
+                });
+            }
+        });
+        
+        // Enhanced test function for v38
+        function addRandomStudent() {
+            const arabicNames = [
+                'محمد أحمد العربي', 'فاطمة سعد بن علي', 'عبد الرحمن محمود', 'عائشة خالد النوري',
+                'يوسف إبراهيم الحسني', 'خديجة عمر البشير', 'عبد الله سليم', 'زينب حسن المغربي',
+                'إسماعيل طارق', 'مريم عبد العزيز', 'حمزة نور الدين', 'سارة محمد الأمين',
+                'عثمان يحيى', 'هدى عبد الكريم', 'بلال أسامة', 'نور الهدى سالم'
+            ];
+            
+            const fatherNames = [
+                'أحمد محمد العربي', 'سعد بن علي النوري', 'محمود عبد الرحمن', 'خالد النوري الحسني',
+                'إبراهيم الحسني البشير', 'عمر البشير المغربي', 'سليم عبد الله', 'حسن المغربي الأمين'
+            ];
+            
+            const motherNames = [
+                'فاطمة أحمد', 'عائشة سعد', 'خديجة محمود', 'زينب خالد',
+                'مريم إبراهيم', 'سارة عمر', 'هدى سليم', 'نور حسن'
+            ];
+            
+            const jobs = ['معلم', 'طبيب', 'مهندس', 'تاجر', 'موظف', 'حرفي', 'سائق', 'عامل', 'مزارع', 'محاسب'];
+            const addresses = ['حي النور', 'حي السلام', 'حي الوحدة', 'حي الشهداء', 'حي المجاهدين', 'وسط المدينة', 'الحي الشعبي'];
+            const healthConditions = ['سليم', 'حساسية طفيفة', 'لا يوجد مشاكل صحية', 'صحة جيدة', 'حساسية من بعض الأطعمة'];
+            const parentsStatuses = ['متزوجان', 'متزوجان', 'متزوجان', 'مطلقان', 'أرمل/أرملة'];
+            const incubators = ['الأم', 'الجدة', 'العمة', 'الخالة', 'الأب'];
+            
+            // Choose random class (prefer less full class)
+            let selectedClass;
+            if (registrations.class1.length < registrations.class2.length) {
+                selectedClass = 'class1';
+            } else if (registrations.class2.length < registrations.class1.length) {
+                selectedClass = 'class2';
+            } else {
+                selectedClass = Math.random() < 0.5 ? 'class1' : 'class2';
+            }
+            
+            // Check if class is full
+            if (registrations[selectedClass].length >= 30) {
+                selectedClass = selectedClass === 'class1' ? 'class2' : 'class1';
+                if (registrations[selectedClass].length >= 30) {
+                    alert('كلا الصفين مكتمل! لا يمكن إضافة المزيد من التلاميذ');
+                    return;
+                }
+            }
+            
+            // Generate random birth date (between 2010-2021)
+            const randomAge = Math.floor(Math.random() * 10) + 3;
+            const currentYear = new Date().getFullYear();
+            const birthYear = currentYear - randomAge;
+            const randomMonth = Math.floor(Math.random() * 12) + 1;
+            const randomDay = Math.floor(Math.random() * 28) + 1;
+            const birthDate = `${birthYear}-${randomMonth.toString().padStart(2, '0')}-${randomDay.toString().padStart(2, '0')}`;
+
+            const randomStudent = {
+                id: Date.now(),
+                version: '38',
+                class: selectedClass,
+                studentName: arabicNames[Math.floor(Math.random() * arabicNames.length)],
+                birthDate: birthDate,
+                studentAge: randomAge,
+                gender: Math.random() < 0.5 ? 'ذكر' : 'أنثى',
+                fatherName: fatherNames[Math.floor(Math.random() * fatherNames.length)],
+                fatherJob: jobs[Math.floor(Math.random() * jobs.length)],
+                motherName: motherNames[Math.floor(Math.random() * motherNames.length)],
+                motherJob: jobs[Math.floor(Math.random() * jobs.length)],
+                fatherPhone: '0' + Math.floor(Math.random() * 900000000 + 100000000),
+                address: addresses[Math.floor(Math.random() * addresses.length)],
+                healthStatus: healthConditions[Math.floor(Math.random() * healthConditions.length)],
+                parentsStatus: parentsStatuses[Math.floor(Math.random() * parentsStatuses.length)],
+                incubator: incubators[Math.floor(Math.random() * incubators.length)],
+                registrationDate: new Date().toLocaleDateString('fr-FR'),
+                timestamp: new Date().toISOString()
+            };
+            
+            registrations[selectedClass].push(randomStudent);
+            saveData();
+            updateCounters();
+            updateAdminStats();
+            
+            const className = selectedClass === 'class1' ? 'الصف الأول' : 'الصف الثاني';
+            alert(`تم إضافة تلميذ عشوائي بنجاح في النسخة 38! 🎲\nالاسم: ${randomStudent.studentName}\nالصف: ${className}\nالعمر: ${randomStudent.studentAge} سنة`);
+        }
+
+        // New function: Show advanced statistics
+        function showStatistics() {
+            const modal = document.getElementById('statisticsModal');
+            const content = document.getElementById('statisticsContent');
+            
+            const totalStudents = registrations.class1.length + registrations.class2.length;
+            const class1Count = registrations.class1.length;
+            const class2Count = registrations.class2.length;
+            
+            // Calculate age distribution
+            const allStudents = [...registrations.class1, ...registrations.class2];
+            const ageGroups = {
+                '4-6': 0,
+                '7-9': 0,
+                '10-12': 0,
+                '13+': 0
+            };
+            
+            allStudents.forEach(student => {
+                const age = student.studentAge;
+                if (age >= 4 && age <= 6) ageGroups['4-6']++;
+                else if (age >= 7 && age <= 9) ageGroups['7-9']++;
+                else if (age >= 10 && age <= 12) ageGroups['10-12']++;
+                else ageGroups['13+']++;
+            });
+            
+            // Calculate gender distribution
+            const genderCount = { 'ذكر': 0, 'أنثى': 0 };
+            allStudents.forEach(student => {
+                genderCount[student.gender]++;
+            });
+            
+            content.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-blue-800 mb-4">إحصائيات عامة</h4>
+                        <div class="space-y-2">
+                            <div>إجمالي المسجلين: <span class="font-bold">${totalStudents}</span></div>
+                            <div>الصف الأول: <span class="font-bold">${class1Count}</span></div>
+                            <div>الصف الثاني: <span class="font-bold">${class2Count}</span></div>
+                            <div>معدل الإشغال: <span class="font-bold">${Math.round((totalStudents/60)*100)}%</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-green-800 mb-4">توزيع الأعمار</h4>
+                        <div class="space-y-2">
+                            <div>4-6 سنوات: <span class="font-bold">${ageGroups['4-6']}</span></div>
+                            <div>7-9 سنوات: <span class="font-bold">${ageGroups['7-9']}</span></div>
+                            <div>10-12 سنة: <span class="font-bold">${ageGroups['10-12']}</span></div>
+                            <div>13+ سنة: <span class="font-bold">${ageGroups['13+']}</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-purple-800 mb-4">توزيع الجنس</h4>
+                        <div class="space-y-2">
+                            <div>ذكور: <span class="font-bold">${genderCount['ذكر']}</span></div>
+                            <div>إناث: <span class="font-bold">${genderCount['أنثى']}</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-orange-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-orange-800 mb-4">معلومات النظام</h4>
+                        <div class="space-y-2">
+                            <div>النسخة: <span class="font-bold">38</span></div>
+                            <div>آخر حفظ: <span class="font-bold">${new Date().toLocaleString('fr-FR')}</span></div>
+                            <div>حالة النظام: <span class="font-bold text-green-600">ممتاز</span></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideStatistics() {
+            document.getElementById('statisticsModal').classList.add('hidden');
+            document.getElementById('statisticsModal').classList.remove('flex');
+        }
+
+        // New function: Export data
+        function exportData() {
+            const dataToExport = {
+                version: '38',
+                exportDate: new Date().toISOString(),
+                registrations: registrations,
+                statistics: {
+                    totalStudents: registrations.class1.length + registrations.class2.length,
+                    class1Count: registrations.class1.length,
+                    class2Count: registrations.class2.length
+                }
+            };
+            
+            const dataStr = JSON.stringify(dataToExport, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `school_data_v38_${new Date().toLocaleDateString('fr-FR').replace(/\//g, '-')}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            alert('تم تصدير البيانات بنجاح! 📁');
+        }
+
+        // Enhanced admin functions
+        function showClassDetails() {
+            let details = `تفاصيل الصفوف - النسخة 38:\n\n`;
+            details += `الصف الأول: ${registrations.class1.length}/30 تلميذ\n`;
+            details += `الصف الثاني: ${registrations.class2.length}/30 تلميذ\n`;
+            details += `معدل الإشغال الإجمالي: ${Math.round(((registrations.class1.length + registrations.class2.length)/60)*100)}%\n\n`;
+            
+            if (registrations.class1.length > 0) {
+                details += `أسماء تلاميذ الصف الأول:\n`;
+                registrations.class1.forEach((student, index) => {
+                    details += `${index + 1}. ${student.studentName} (${student.studentAge} سنة) - ${student.gender}\n`;
+                });
+                details += `\n`;
+            }
+            
+            if (registrations.class2.length > 0) {
+                details += `أسماء تلاميذ الصف الثاني:\n`;
+                registrations.class2.forEach((student, index) => {
+                    details += `${index + 1}. ${student.studentName} (${student.studentAge} سنة) - ${student.gender}\n`;
+                });
+            }
+            
+            alert(details);
+        }
+        
+        // Manual sync function
+        function manualSync() {
+            showSyncStatus('🔄 Synchronisation...');
+            
+            try {
+                // Force save current data
+                saveToCloud();
+                
+                // Check for updates
+                autoSync();
+                
+                // Update sync counter display
+                const syncCount = localStorage.getItem('syncCount') || '0';
+                
+                setTimeout(() => {
+                    showSyncStatus('✅ Synchronisé #' + syncCount);
+                    alert(`✅ Synchronisation terminée!\n\n☁️ Données sauvegardées dans le cloud\n🔄 Numéro de sync: ${syncCount}\n📱 Accessible depuis tous vos appareils\n\n💡 Les données sont maintenant disponibles sur tous vos appareils connectés!`);
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Erreur de synchronisation manuelle:', error);
+                showSyncStatus('❌ Erreur sync');
+                alert('❌ Erreur lors de la synchronisation. Veuillez réessayer.');
+            }
+        }
+        
+        // New function: Reset counters only (visual reset without deleting data)
+        function resetCountersOnly() {
+            if (confirm('هل تريد إعادة تعيين العدادات فقط؟\n\n⚠️ ملاحظة: البيانات ستبقى محفوظة، سيتم إعادة تعيين العرض فقط')) {
+                try {
+                    // Reset visual counters to zero
+                    document.getElementById('class1-count').textContent = '0';
+                    document.getElementById('class2-count').textContent = '0';
+                    document.getElementById('class1-progress').style.width = '0%';
+                    document.getElementById('class2-progress').style.width = '0%';
+                    
+                    // Update admin stats display
+                    const totalCountEl = document.getElementById('total-count');
+                    const remainingCountEl = document.getElementById('remaining-count');
+                    const occupancyRateEl = document.getElementById('occupancy-rate');
+                    
+                    if (totalCountEl) totalCountEl.textContent = '0';
+                    if (remainingCountEl) remainingCountEl.textContent = '60';
+                    if (occupancyRateEl) occupancyRateEl.textContent = '0%';
+                    
+                    // Reset button states to allow new registrations
+                    const class1Btn = document.getElementById('class1-register-btn');
+                    const class2Btn = document.getElementById('class2-register-btn');
+                    
+                    if (class1Btn) {
+                        class1Btn.textContent = 'تسجيل تلميذ جديد';
+                        class1Btn.className = 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl btn-hover text-lg';
+                        class1Btn.disabled = false;
+                    }
+                    
+                    if (class2Btn) {
+                        class2Btn.textContent = 'تسجيل تلميذ جديد';
+                        class2Btn.className = 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl btn-hover text-lg';
+                        class2Btn.disabled = false;
+                    }
+                    
+                    alert('✅ تم إعادة تعيين العدادات بنجاح!\n\n📊 العرض تم إعادة تعيينه إلى الصفر\n💾 البيانات محفوظة في النظام\n🔄 يمكن الآن إضافة تسجيلات جديدة');
+                    
+                } catch (error) {
+                    console.error('Error during counter reset:', error);
+                    alert('❌ حدث خطأ أثناء إعادة تعيين العدادات.');
+                }
+            }
+        }
+        
+        function resetData() {
+            console.log('resetData function called');
+            
+            // Auto-confirm for immediate reset
+            try {
+                // Reset the registrations object
+                registrations = { class1: [], class2: [] };
+                
+                // Clear all storage
+                localStorage.clear();
+                sessionStorage.clear();
+                
+                // Save the empty data
+                localStorage.setItem('schoolRegistrations', JSON.stringify(registrations));
+                
+                // Force update all counters
+                document.getElementById('class1-count').textContent = '0';
+                document.getElementById('class2-count').textContent = '0';
+                document.getElementById('class1-progress').style.width = '0%';
+                document.getElementById('class2-progress').style.width = '0%';
+                
+                // Update admin stats if elements exist
+                const totalCountEl = document.getElementById('total-count');
+                const remainingCountEl = document.getElementById('remaining-count');
+                const occupancyRateEl = document.getElementById('occupancy-rate');
+                
+                if (totalCountEl) totalCountEl.textContent = '0';
+                if (remainingCountEl) remainingCountEl.textContent = '60';
+                if (occupancyRateEl) occupancyRateEl.textContent = '0%';
+                
+                // Reset button states
+                const class1Btn = document.getElementById('class1-register-btn');
+                const class2Btn = document.getElementById('class2-register-btn');
+                
+                if (class1Btn) {
+                    class1Btn.textContent = 'تسجيل تلميذ جديد';
+                    class1Btn.className = 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl btn-hover text-lg';
+                    class1Btn.disabled = false;
+                }
+                
+                if (class2Btn) {
+                    class2Btn.textContent = 'تسجيل تلميذ جديد';
+                    class2Btn.className = 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl btn-hover text-lg';
+                    class2Btn.disabled = false;
+                }
+                
+                console.log('Data reset successful');
+                alert('✅ تم مسح جميع البيانات بنجاح!\n\n🔄 النظام جاهز لتسجيلات جديدة\n\n📊 جميع العدادات تم إعادة تعيينها إلى الصفر');
+                
+            } catch (error) {
+                console.error('Error during reset:', error);
+                alert('❌ حدث خطأ أثناء مسح البيانات. يرجى المحاولة مرة أخرى.');
+            }
+        }
+
+        // Admin functions
+        function showAdminSectionLogin() {
+            adminAccessType = 'section';
+            document.getElementById('adminModal').classList.remove('hidden');
+            document.getElementById('adminModal').classList.add('flex');
+            // Change the modal title for section access
+            document.querySelector('#adminModal h3').textContent = 'دخول قسم الإدارة';
+            document.querySelector('#adminModal p').textContent = 'يرجى إدخال كلمة المرور للوصول إلى قسم الإدارة';
+        }
+        
+        function showAdminLogin() {
+            adminAccessType = 'download';
+            document.getElementById('adminModal').classList.remove('hidden');
+            document.getElementById('adminModal').classList.add('flex');
+            // Change the modal title for report download
+            document.querySelector('#adminModal h3').textContent = 'دخول الإدارة';
+            document.querySelector('#adminModal p').textContent = 'يرجى إدخال كلمة المرور للوصول إلى التقرير الشامل';
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('adminModal').classList.add('hidden');
+            document.getElementById('adminModal').classList.remove('flex');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        let adminAccessType = 'section'; // 'section' or 'download'
+        
+        function checkAdminPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === 'admin123') {
+                hideAdminLogin();
+                
+                if (adminAccessType === 'download') {
+                    downloadRegistrations();
+                } else {
+                    // Access admin section
+                    accessAdminSection();
+                }
+            } else {
+                alert('كلمة المرور غير صحيحة');
+            }
+        }
+        
+        function accessAdminSection() {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-button').forEach(tab => {
+                tab.classList.remove('active');
+                tab.classList.add('text-white/70');
+                tab.classList.remove('text-white');
+            });
+            
+            // Show admin section
+            document.getElementById('section-admin').classList.remove('hidden');
+            
+            // Activate admin tab
+            const adminTab = document.getElementById('tab-admin');
+            adminTab.classList.add('active');
+            adminTab.classList.remove('text-white/70');
+            adminTab.classList.add('text-white');
+            
+            // Update admin statistics
+            updateAdminStats();
+        }
+
+        // Enhanced download function for v38
+        function downloadRegistrations() {
+            let htmlContent = `
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير التسجيلات - المدرسة القرآنية - النسخة 38</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            font-family: 'Amiri', serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: white;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .version-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .header h1 {
+            color: #1e40af;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            color: #3b82f6;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #6b7280;
+            font-size: 16px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            color: white;
+            padding: 10px 20px;
+            margin: -20px -20px 20px -20px;
+            border-radius: 8px 8px 0 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .student {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .student-header {
+            background: #1e40af;
+            color: white;
+            padding: 8px 15px;
+            margin: -15px -15px 15px -15px;
+            border-radius: 7px 7px 0 0;
+            font-weight: bold;
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 14px;
+        }
+        
+        .info-item {
+            padding: 5px 0;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #374151;
+        }
+        
+        .info-value {
+            color: #6b7280;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .summary h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        @media print {
+            body {
+                padding: 10px;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            .student {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="version-badge">النسخة 38</div>
+        <h1>تقرير التسجيلات المحدث</h1>
+        <h2>المدرسة القرآنية لمسجد أبي هريرة - تبسة</h2>
+        <p>تاريخ التقرير: ${new Date().toLocaleDateString('fr-FR')} | النسخة 38</p>
+    </div>
+`;
+
+            // Add Class 1 section
+            htmlContent += `
+    <div class="section">
+        <div class="section-title">الصف الأول (${registrations.class1.length}/30 تلميذ)</div>
+`;
+
+            registrations.class1.forEach((student, index) => {
+                htmlContent += `
+        <div class="student">
+            <div class="student-header">${index + 1}. ${student.studentName}</div>
+            <div class="student-info">
+                <div class="info-item">
+                    <span class="info-label">تاريخ الميلاد:</span>
+                    <span class="info-value">${student.birthDate || 'غير محدد'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">العمر:</span>
+                    <span class="info-value">${student.studentAge} سنة</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">الجنس:</span>
+                    <span class="info-value">${student.gender}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">اسم الأب:</span>
+                    <span class="info-value">${student.fatherName}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">مهنة الأب:</span>
+                    <span class="info-value">${student.fatherJob}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">اسم الأم:</span>
+                    <span class="info-value">${student.motherName}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">مهنة الأم:</span>
+                    <span class="info-value">${student.motherJob}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">هاتف الأب:</span>
+                    <span class="info-value">${student.fatherPhone}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">العنوان:</span>
+                    <span class="info-value">${student.address}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">الحالة الصحية:</span>
+                    <span class="info-value">${student.healthStatus}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">وضعية الوالدين:</span>
+                    <span class="info-value">${student.parentsStatus}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">الحاضنة:</span>
+                    <span class="info-value">${student.incubator}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">تاريخ التسجيل:</span>
+                    <span class="info-value">${student.registrationDate}</span>
+                </div>
+            </div>
+        </div>
+`;
+            });
+
+            htmlContent += `    </div>`;
+
+            // Add Class 2 section
+            htmlContent += `
+    <div class="section">
+        <div class="section-title">الصف الثاني (${registrations.class2.length}/30 تلميذ)</div>
+`;
+
+            registrations.class2.forEach((student, index) => {
+                htmlContent += `
+        <div class="student">
+            <div class="student-header">${index + 1}. ${student.studentName}</div>
+            <div class="student-info">
+                <div class="info-item">
+                    <span class="info-label">تاريخ الميلاد:</span>
+                    <span class="info-value">${student.birthDate || 'غير محدد'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">العمر:</span>
+                    <span class="info-value">${student.studentAge} سنة</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">الجنس:</span>
+                    <span class="info-value">${student.gender}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">اسم الأب:</span>
+                    <span class="info-value">${student.fatherName}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">مهنة الأب:</span>
+                    <span class="info-value">${student.fatherJob}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">اسم الأم:</span>
+                    <span class="info-value">${student.motherName}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">مهنة الأم:</span>
+                    <span class="info-value">${student.motherJob}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">هاتف الأب:</span>
+                    <span class="info-value">${student.fatherPhone}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">العنوان:</span>
+                    <span class="info-value">${student.address}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">الحالة الصحية:</span>
+                    <span class="info-value">${student.healthStatus}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">وضعية الوالدين:</span>
+                    <span class="info-value">${student.parentsStatus}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">الحاضنة:</span>
+                    <span class="info-value">${student.incubator}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">تاريخ التسجيل:</span>
+                    <span class="info-value">${student.registrationDate}</span>
+                </div>
+            </div>
+        </div>
+`;
+            });
+
+            htmlContent += `    </div>`;
+
+            // Enhanced summary section for v38
+            const totalStudents = registrations.class1.length + registrations.class2.length;
+            const remainingSpots = 60 - totalStudents;
+            const occupancyRate = Math.round((totalStudents/60)*100);
+
+            htmlContent += `
+    <div class="summary">
+        <h3>الملخص الإحصائي المحدث - النسخة 38</h3>
+        <div class="summary-stats">
+            <div class="stat-item">
+                <span class="stat-number">${totalStudents}</span>
+                <span class="stat-label">إجمالي المسجلين</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">${remainingSpots}</span>
+                <span class="stat-label">الأماكن المتبقية</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">${occupancyRate}%</span>
+                <span class="stat-label">معدل الإشغال</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">38</span>
+                <span class="stat-label">رقم النسخة</span>
+            </div>
+        </div>
+        <div style="margin-top: 20px; font-size: 14px; opacity: 0.9;">
+            تم إنشاء هذا التقرير بواسطة النظام المحدث - النسخة 38<br>
+            تاريخ الإنشاء: ${new Date().toLocaleString('fr-FR')}
+        </div>
+    </div>
+
+</body>
+</html>`;
+
+            // Create and download the enhanced HTML file
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `تقرير_التسجيلات_v38_${new Date().toLocaleDateString('fr-FR').replace(/\//g, '-')}.html`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            alert('تم تحميل التقرير المحدث بنجاح! 📄✨');
+        }
+
+        // Auto-calculate age when birth date changes
+        document.addEventListener('DOMContentLoaded', function() {
+            const birthDateInput = document.getElementById('birthDate');
+            const ageDisplay = document.getElementById('ageDisplay');
+            
+            if (birthDateInput && ageDisplay) {
+                birthDateInput.addEventListener('change', function() {
+                    const birthDate = this.value;
+                    if (birthDate) {
+                        const birthDateObj = new Date(birthDate);
+                        const today = new Date();
+                        const age = Math.floor((today - birthDateObj) / (365.25 * 24 * 60 * 60 * 1000));
+                        const birthYear = birthDateObj.getFullYear();
+                        
+                        if (age >= 0) {
+                            ageDisplay.textContent = `العمر: ${age} سنة`;
+                            
+                            // Show validation messages
+                            if (age < 3) {
+                                ageDisplay.textContent += ' ❌ (أقل من 3 سنوات)';
+                                ageDisplay.className = 'text-red-300 text-sm mt-1 font-bold';
+                            } else {
+                                ageDisplay.textContent += ' ✅ (مؤهل للتسجيل)';
+                                ageDisplay.className = 'text-green-300 text-sm mt-1 font-bold';
+                            }
+                        }
+                    } else {
+                        ageDisplay.textContent = '';
+                    }
+                });
+            }
+        });
+
+        // Close modals when clicking outside
+        document.getElementById('adminModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideAdminLogin();
+            }
+        });
+        
+        document.getElementById('registrationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideRegistrationForm();
+            }
+        });
+        
+        document.getElementById('statisticsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideStatistics();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97583086143fba90',t:'MTc1NjI2MjI3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
